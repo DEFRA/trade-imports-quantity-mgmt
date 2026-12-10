@@ -28,7 +28,7 @@ public class FinalisationConsumer(
 
         if (message?.Resource == null)
         {
-            logger.LogWarning("Message for MRN {Mrn} could not be deserialised", mrn);
+            logger.LogInformation("Message for MRN {Mrn} could not be deserialised", mrn);
             return;
         }
 
