@@ -25,7 +25,7 @@ public class QuantityManagementOutcomeRecorder(
         }
         else
         {
-            logger.LogWarning(
+            logger.LogInformation(
                 "Quantity Management {Operation} for CHED {Ched} - MRN {MovementReferenceNumber} returned outcome {Outcome} with response code {ResponseCode}, reason {Reason} and detail {Detail}",
                 outcome.Operation,
                 outcome.ChedId,
