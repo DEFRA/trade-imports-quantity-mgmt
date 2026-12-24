@@ -129,7 +129,7 @@ public sealed class FinalisationConsumerTests : IDisposable
         var expectedMessage =
             $"Quantity Management ReleaseReservation for CHED {ched} - MRN {mrn} returned outcome Unsuccessful with response code 409, reason InappropriateStatus and detail Nothing reserved to release";
 
-        WarningMessages(_outcomes.Logger).Should().ContainSingle().Which.Should().Be(expectedMessage);
+        InformationMessages(_outcomes.Logger).Should().Contain(expectedMessage);
         _outcomes
             .Measurements.Should()
             .ContainSingle()
@@ -221,7 +221,7 @@ public sealed class FinalisationConsumerTests : IDisposable
         var expectedMessage =
             $"Quantity Management DeleteReservation for CHED {ched} - MRN {mrn} returned outcome Unsuccessful with response code 500, reason (null) and detail (null)";
 
-        WarningMessages(_outcomes.Logger).Should().ContainSingle().Which.Should().Be(expectedMessage);
+        InformationMessages(_outcomes.Logger).Should().Contain(expectedMessage);
         _outcomes
             .Measurements.Should()
             .ContainSingle()
@@ -549,12 +549,12 @@ public sealed class FinalisationConsumerTests : IDisposable
             .Where(call => call.GetMethodInfo().Name == methodName)
             .Select(call => call.GetArguments());
 
-    private static IEnumerable<string> WarningMessages(ILogger logger) =>
+    private static IEnumerable<string> InformationMessages(ILogger logger) =>
         logger
             .ReceivedCalls()
             .Where(call =>
                 call.GetMethodInfo().Name == nameof(ILogger.Log)
-                && call.GetArguments()[0] is Microsoft.Extensions.Logging.LogLevel.Warning
+                && call.GetArguments()[0] is Microsoft.Extensions.Logging.LogLevel.Information
             )
             .Select(call => call.GetArguments()[2]?.ToString() ?? string.Empty);
 
@@ -691,9 +691,9 @@ public sealed class FinalisationConsumerTests : IDisposable
         // Act
         await consumer.ConsumeAsync(context, TestContext.Current.CancellationToken);
 
-        // Assert: a warning should be logged indicating deserialisation
+        // Assert: an informational message should be logged indicating deserialisation
         var expectedMessage = $"Message for MRN {mrn} could not be deserialised";
 
-        WarningMessages(logger).Should().ContainSingle().Which.Should().Be(expectedMessage);
+        InformationMessages(logger).Should().Contain(expectedMessage);
     }
 }

@@ -18,6 +18,7 @@ public static class CdpLogging
             .Enrich.WithEcsHttpContext(httpAccessor!)
             .Enrich.FromLogContext()
             .Filter.With<AuditLogger.Filters.ExcludeAuditEvents>()
+            .Filter.With<ExcludeNoisyFrameworkWarnings>()
             .CreateLogger();
 
         if (traceIdHeader != null)
